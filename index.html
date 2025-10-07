@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Tanushree Roy</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- GSAP for animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- Tone.js for music -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+
+    <style>
+        /* Custom styles to match the image's aesthetic */
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #FFF8F5; /* A soft, warm background color */
+            overflow-x: hidden; /* Prevent horizontal scrollbars from animations */
+        }
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+        .text-custom-peach {
+            color: #E8A09A; /* A custom peach color for highlights */
+        }
+        .bg-custom-peach-light {
+            background-color: #F8E8E5;
+        }
+
+        /* Balloon styles */
+        .balloon {
+            position: fixed;
+            bottom: -200px; /* Start below the screen */
+            width: 80px;
+            height: 100px;
+            border-radius: 50%;
+            z-index: 10;
+            opacity: 0.7;
+        }
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 50px;
+            background: rgba(0,0,0,0.2);
+        }
+
+        /* Mute button style */
+        #mute-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            cursor: pointer;
+            background: white;
+            border-radius: 50%;
+            padding: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="text-gray-700 antialiased">
+
+    <!-- Balloon Container -->
+    <div id="balloon-container"></div>
+
+    <!-- Mute Button -->
+    <div id="mute-button" title="Toggle Music">
+        <svg id="music-on-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <svg id="music-off-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><path d="M9 18V5l12-2v13M15.54 15.54 9.46 9.46"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+    </div>
+
+    <!-- Main Container -->
+    <div class="relative z-20 container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+        <div class="max-w-3xl mx-auto text-center" id="header-content">
+
+            <!-- "A Special Day" Tag -->
+            <span class="inline-block bg-custom-peach-light text-custom-peach text-sm font-semibold px-4 py-1 rounded-full mb-6 anim-element">
+                A Special Day
+            </span>
+
+            <!-- Main Heading -->
+            <h1 class="font-playfair text-4xl md:text-6xl font-bold text-gray-800 anim-element">
+                Happy Birthday,
+            </h1>
+            <h2 class="font-playfair text-5xl md:text-7xl font-bold text-custom-peach mt-2 anim-element">
+                Tanushree Roy
+            </h2>
+
+            <!-- Sub-headline -->
+            <p class="mt-6 text-base md:text-lg text-gray-600 max-w-xl mx-auto anim-element">
+                To the teacher who turned every lesson into poetry, and every word into magic.
+            </p>
+
+        </div>
+
+        <!-- The Letter Card -->
+        <div id="letter-card" class="bg-white rounded-2xl shadow-lg p-6 sm:p-8 md:p-12 mt-12 max-w-3xl mx-auto text-left leading-relaxed text-gray-600">
+            <p class="mb-6 anim-p">Dear Ma'am,</p>
+            <p class="mb-6 anim-p">
+                There are teachers who teach subjects, and then there are those rare souls who teach us how to feel, how to think, and how to see beauty in the world. You belong to the second kind — the kind we never forget.
+            </p>
+            <p class="mb-6 anim-p">
+                Your elegance is not just in how you speak, but in how you listen. Your kindness is not just in what you say, but in how you inspire us to believe in ourselves. You’ve taught me that English is not just a language — it’s a way of connecting, understanding, and feeling alive.
+            </p>
+            <p class="mb-6 anim-p">
+                Through your words, you've painted worlds. Through your passion, you've sparked curiosity. Through your warmth, you've made learning feel like coming home.
+            </p>
+            <p class="mb-6 anim-p">
+                On your special day, I want you to know: You are more than a teacher. You are a mentor, a guide, and someone who will always hold a place in my heart. Thank you for making English magical. Thank you for being you.
+            </p>
+            <p class="mb-6 anim-p">
+                May your day be as beautiful as the lessons you’ve shared, and as inspiring as the person you are.
+            </p>
+
+            <!-- Signature -->
+            <p class="text-right mt-10 font-playfair italic text-custom-peach anim-p">
+                — With gratitude and admiration
+            </p>
+        </div>
+
+        <!-- Final Quote -->
+        <div class="text-center mt-16 md:mt-24" id="footer-quote">
+            <p class="font-playfair text-xl md:text-3xl text-gray-500 anim-element">
+                The best teachers don't just teach lessons,
+            </p>
+            <p class="font-playfair text-2xl md:text-4xl text-custom-peach mt-1 anim-element">
+                they teach life.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- MUSIC SETUP ---
+            let musicStarted = false;
+            const synth = new Tone.Synth().toDestination();
+            const melody = [
+                { note: 'C4', duration: '8n', time: '0:0' }, { note: 'C4', duration: '8n', time: '0:1' },
+                { note: 'D4', duration: '4n', time: '0:2' }, { note: 'C4', duration: '4n', time: '0:3' },
+                { note: 'F4', duration: '4n', time: '1:0' }, { note: 'E4', duration: '2n', time: '1:1' },
+                
+                { note: 'C4', duration: '8n', time: '2:0' }, { note: 'C4', duration: '8n', time: '2:1' },
+                { note: 'D4', duration: '4n', time: '2:2' }, { note: 'C4', duration: '4n', time: '2:3' },
+                { note: 'G4', duration: '4n', time: '3:0' }, { note: 'F4', duration: '2n', time: '3:1' },
+
+                { note: 'C4', duration: '8n', time: '4:0' }, { note: 'C4', duration: '8n', time: '4:1' },
+                { note: 'C5', duration: '4n', time: '4:2' }, { note: 'A4', duration: '4n', time: '4:3' },
+                { note: 'F4', duration: '4n', time: '5:0' }, { note: 'E4', duration: '4n', time: '5:1' }, { note: 'D4', duration: '4n', time: '5:2' },
+
+                { note: 'A#4', duration: '8n', time: '6:0' }, { note: 'A#4', duration: '8n', time: '6:1' },
+                { note: 'A4', duration: '4n', time: '6:2' }, { note: 'F4', duration: '4n', time: '6:3' },
+                { note: 'G4', duration: '4n', time: '7:0' }, { note: 'F4', duration: '2n', time: '7:1' },
+            ];
+            
+            const part = new Tone.Part((time, value) => {
+                synth.triggerAttackRelease(value.note, value.duration, time);
+            }, melody).start(0);
+            part.loop = true;
+            part.loopEnd = '8m';
+
+            function startMusic() {
+                if (!musicStarted) {
+                    Tone.start();
+                    Tone.Transport.start();
+                    musicStarted = true;
+                }
+            }
+            
+            // Start music on first user interaction
+            document.body.addEventListener('click', startMusic, { once: true });
+            document.body.addEventListener('touchend', startMusic, { once: true });
+
+            // Mute button logic
+            const muteButton = document.getElementById('mute-button');
+            const musicOnIcon = document.getElementById('music-on-icon');
+            const musicOffIcon = document.getElementById('music-off-icon');
+
+            muteButton.addEventListener('click', (e) => {
+                e.stopPropagation(); // Prevent body click event from firing again
+                if (Tone.Transport.state === 'started') {
+                    Tone.Transport.pause();
+                    musicOnIcon.style.display = 'none';
+                    musicOffIcon.style.display = 'block';
+                } else {
+                    startMusic(); // Ensure context is started
+                    Tone.Transport.start();
+                    musicOnIcon.style.display = 'block';
+                    musicOffIcon.style.display = 'none';
+                }
+            });
+
+
+            // --- BALLOON ANIMATION ---
+            const balloonContainer = document.getElementById('balloon-container');
+            const balloonColors = ['#FFADAD', '#FFD6A5', '#FDFFB6', '#CAFFBF', '#9BF6FF', '#A0C4FF', '#BDB2FF', '#FFC6FF'];
+            const numBalloons = 10;
+
+            for (let i = 0; i < numBalloons; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.style.backgroundColor = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+                balloon.style.left = `${Math.random() * 100}vw`;
+                balloonContainer.appendChild(balloon);
+
+                gsap.to(balloon, {
+                    y: -window.innerHeight - 200,
+                    duration: Math.random() * 10 + 15, // 15-25 seconds duration
+                    ease: 'power1.inOut',
+                    repeat: -1,
+                    delay: Math.random() * 5,
+                    onRepeat: function() {
+                        // Reset horizontal position on each repeat
+                        this.targets()[0].style.left = `${Math.random() * 100}vw`;
+                    }
+                });
+                
+                gsap.to(balloon, {
+                    x: '+=50', // Drift sideways
+                    duration: 5,
+                    ease: 'sine.inOut',
+                    yoyo: true,
+                    repeat: -1
+                });
+            }
+
+            // --- PAGE CONTENT ANIMATION ---
+            const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+            tl.from('#header-content .anim-element', {
+                opacity: 0,
+                y: 30,
+                stagger: 0.2,
+                duration: 1
+            })
+            .from('#letter-card', {
+                opacity: 0,
+                scale: 0.9,
+                duration: 0.8
+            }, '-=0.5')
+            .from('.anim-p', {
+                opacity: 0,
+                y: 20,
+                stagger: 0.15,
+                duration: 0.6
+            }, '-=0.5')
+            .from('#footer-quote .anim-element', {
+                opacity: 0,
+                y: 30,
+                stagger: 0.2,
+                duration: 1
+            }, '-=0.5');
+
+        });
+    </script>
+</body>
+</html>
+
